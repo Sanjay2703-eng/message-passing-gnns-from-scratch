@@ -23,8 +23,23 @@ def edges_to_coo(edge_list, num_nodes=None):
 
     return src, dst, num_nodes
 
-# Step 2 - add_self_loops (not yet solved)
-# TODO: implement
+# Step 2 - add_self_loops
+import torch
+
+def add_self_loops(src, dst, num_nodes):
+
+    # Create node indices: 0, 1, 2, ..., num_nodes-1
+    nodes = torch.arange(
+        num_nodes,
+        dtype=src.dtype,
+        device=src.device
+    )
+
+    # Append self-loop edges
+    src_out = torch.cat([src, nodes])
+    dst_out = torch.cat([dst, nodes])
+
+    return src_out, dst_out
 
 # Step 3 - compute_node_degrees (not yet solved)
 # TODO: implement
