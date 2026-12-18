@@ -41,8 +41,20 @@ def add_self_loops(src, dst, num_nodes):
 
     return src_out, dst_out
 
-# Step 3 - compute_node_degrees (not yet solved)
-# TODO: implement
+# Step 3 - compute_node_degrees
+import torch
+
+def compute_node_degrees(src, dst, num_nodes, edge_weight=None):
+    degrees = torch.zeros(num_nodes, dtype=torch.float32)
+
+    if edge_weight is None:
+        values = torch.ones(len(dst))
+    else:
+        values = edge_weight.float()
+
+    degrees.scatter_add_(0, dst, values)
+
+    return degrees
 
 # Step 4 - symmetric_normalize_edge_weights (not yet solved)
 # TODO: implement
